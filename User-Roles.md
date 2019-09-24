@@ -18,3 +18,5 @@ Each user can have any number of roles held in the array _roles_ from the follow
 
 
 These roles in frontend-application context are assigned to boolean flags of e.g. _isRegistered_, _isAdmin_ etc. (-> `auth.service.ts:setUser`).
+
+Note that throughout the app, different (mat-)icons identify differently classified users: admins have the *face*-icon, non-admin yet still trusted users have *account_circle*, non-admin non-trusted yet activated users have *account_box* and non-admin non-trusted non-activated have *assignment_ind*.
