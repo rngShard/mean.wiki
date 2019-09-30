@@ -11,13 +11,20 @@ Currently, the boilerplate is being setup via [Angular's Internationalization (i
 
 In order to add a new language - abbreviated with 2 letters, like **xy**, e.g. *cn* for Chinese - to the application, do the following:
 
-- in `package.json`, under _scripts_, add new script
+- in `package.json:12f`, under _scripts_, add new script
 ```json
-"build:xy": "ng build --output-path=dist/xy/ --baseHref=/xy/ --i18nLocale=xy --i18nFile=src/locale/messages.xy.xlf --i18nMissingTranslation=ignore",
+"build:xy": "ng build --output-path=dist/xy/ --baseHref=/xy/ --i18nLocale=xy --i18nFile=src/locale/messages.xy.xlf",
 ```
-- in `server/config/express.js:27`, adding **xy** to the array
+- in `package.json:19`, under _scripts_, append `xy` to the `extract-i18n`-script's `xliffmerge`-arguments
+```json
+"extract-i18n": "ng xi18n --output-path locale && xliffmerge --profile src/xliffmerge.json en de xy"
+```
+- in `server/config/express.js:27`, add `xy` to the array
+```javascript
+const langs = ['en', 'de', 'xy'];
+```
 
-#### Please note: config maintenance in angular.json configs not ideal
+### Please note: config maintenance in angular.json configs not ideal, thus done directly in package.json scripts
 
 Configuration would ideally be maintained in `angular.json` like
 
