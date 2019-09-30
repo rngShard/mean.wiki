@@ -4,4 +4,4 @@ Primary application to be held in English; other languages added via Angular's _
 
 Pages that contain description of the boilerplate's feature-set:
 - [User Roles](https://github.com/rngShard/mean/wiki/User-Roles)
-- [Adding a new Language](https://github.com/rngShard/mean/wiki/Multi-Language-Internationalization)
+- [Multi-Language support](https://github.com/rngShard/mean/wiki/Multi-Language-Internationalization)
