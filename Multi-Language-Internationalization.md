@@ -9,4 +9,32 @@ Currently, the boilerplate is being setup via [Angular's Internationalization (i
 
 # Adding a new Language
 
-TODO
+In order to add a new language - abbreviated with 2 letters, like **xy**, e.g. *cn* for Chinese - to the application, do the following:
+
+- in `package.json`, under _scripts_, add new script
+```json
+"build:xy": "ng build --output-path=dist/xy/ --baseHref=/xy/ --i18nLocale=xy --i18nFile=src/locale/messages.xy.xlf --i18nMissingTranslation=ignore",
+```
+- in `server/config/express.js:27`, adding **xy** to the array
+
+#### Please note: config maintenance in angular.json configs not ideal
+
+Configuration would ideally be maintained in `angular.json` like
+
+- in `angular.json`, under _projects:[proj-name]:architect:build:configuration_, add new build-config with
+```json
+"xy": {
+  "outputPath": "dist/xy/",
+  "baseHref": "/xy/",
+  "i18nFile": "src/locale/messages.xy.xlf",
+  "i18nFormat": "xlf",
+  "i18nLocale": "xy"
+}
+```
+- in `angular.json`, under _projects:[proj-name]:architect:serve:configuration_, add new serve-config with
+```json
+"xy": {
+  "browserTarget": "angular-material:build:xy"
+}
+```
+... but this interferes with --production configs for deployment.
