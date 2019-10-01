@@ -19,11 +19,13 @@ In order to add a new language - abbreviated with 2 letters, like **xy**, e.g. *
 ```json
 "extract-i18n": "ng xi18n --output-path locale && xliffmerge --profile src/xliffmerge.json en de xy"
 ```
+- then: run `npm run-script extract-i18n` and translate the respective xlf file (in `src/locale/`)
 - in `server/config/express.js:26`, add `xy` to the array
 ```javascript
 const langs = ['en', 'de', 'xy'];
 ```
 - in `server/config/strings.js`, copy an existing (probably *en*) object of strings and add a new one named `xy`
+- in `src/app/home/home.component.html`, add additional link to language page href
 
 # Comments
 
