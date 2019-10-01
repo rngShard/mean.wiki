@@ -25,7 +25,9 @@ const langs = ['en', 'de', 'xy'];
 ```
 - in `server/config/strings.js`, copy an existing (probably *en*) object of strings and add a new one named `xy`
 
-### Please note: config maintenance in angular.json configs not ideal, thus done directly in package.json scripts
+# Comments
+
+### 1. Config maintenance in angular.json configs not ideal, thus done directly in package.json scripts
 
 Configuration would ideally be maintained in `angular.json` like
 
@@ -46,3 +48,7 @@ Configuration would ideally be maintained in `angular.json` like
 }
 ```
 ... but this interferes with --production configs for deployment.
+
+### 2. Server-side translation files cannot be integrated into i18n process
+
+The file `server/config/strings.js` unfortunately needs to be disconnected from i18n strings. Server-side there will however not be much free-text to be exposed anyways.
