@@ -23,6 +23,7 @@ In order to add a new language - abbreviated with 2 letters, like **xy**, e.g. *
 ```javascript
 const langs = ['en', 'de', 'xy'];
 ```
+- in `server/config/strings.js`, copy an existing (probably *en*) object of strings and add a new one named `xy`
 
 ### Please note: config maintenance in angular.json configs not ideal, thus done directly in package.json scripts
 
